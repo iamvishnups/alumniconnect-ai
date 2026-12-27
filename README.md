@@ -1,102 +1,111 @@
+<div align="center">
+
 # AlumniConnect AI
 
-### Intelligent Alumni Mentorship, Semantic Matching & Career Intelligence Platform
+**Intelligent Alumni Mentorship, Semantic Matching & Career Intelligence Platform**
 
-![React 19](https://img.shields.io/badge/React-19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![Vite](https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Java 21](https://img.shields.io/badge/Java-21-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
-![Spring Boot 3](https://img.shields.io/badge/Spring%20Boot-3.3-6DB33F?style=flat-square&logo=springboot&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?style=flat-square&logo=mysql&logoColor=white)
-![Python](https://img.shields.io/badge/Python-FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
-![FAISS](https://img.shields.io/badge/AI-SentenceTransformers%20%2B%20FAISS-1E3A8A?style=flat-square)
-![Gemini](https://img.shields.io/badge/LLM-Google%20Gemini-4285F4?style=flat-square&logo=google&logoColor=white)
+![React 19](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
+![Spring Boot 3.3](https://img.shields.io/badge/Spring_Boot_3.3-6DB33F?style=for-the-badge&logo=springboot&logoColor=white)
+![Java 21](https://img.shields.io/badge/Java_21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Python FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![MySQL 8](https://img.shields.io/badge/MySQL_8-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![SentenceTransformers + FAISS](https://img.shields.io/badge/SBERT_%2B_FAISS_%2B_Gemini-4285F4?style=for-the-badge&logo=google&logoColor=white)
 
-> **Project Showcase** — Designed and built by **Vishnu PS**. This repository presents the architecture, capabilities, and interface of **AlumniConnect AI**.
+<br/>
+
+**[Explore Live Portal ↗](https://iamvishnups.github.io/intelligent_alumni_networking/)** &nbsp;·&nbsp;
+**[Overview](#overview)** &nbsp;·&nbsp;
+**[Interface](#interface-preview)** &nbsp;·&nbsp;
+**[Architecture](#system-architecture)** &nbsp;·&nbsp;
+**[AI Engine](#ai-intelligence-engine)** &nbsp;·&nbsp;
+**[Tech Stack](#technology-stack)**
+
+</div>
 
 ---
 
 ## Overview
 
-**AlumniConnect AI** is a full-stack, AI-driven institutional mentorship and career intelligence platform built to connect engineering students with verified alumni working across leading technology companies (including Microsoft, Google, ServiceNow, Freshworks, Chargebee, GE Vernova, Citi, Trimble, and TCS).
+**AlumniConnect AI** is a full-stack institutional mentorship and career intelligence platform built to bridge engineering students with verified alumni working across leading technology organizations — including **Microsoft, Google, ServiceNow, Freshworks, Chargebee, GE Vernova, Citi, Trimble, and TCS**.
 
-Instead of relying on static alumni directories, AlumniConnect AI combines **dense semantic embeddings**, **vector similarity search**, **skill-gap diagnostics**, **personalized learning roadmaps**, and **future skill demand forecasting** inside a three-tier role-based web platform tailored for the Department of Artificial Intelligence & Data Science (SKCET).
+Rather than functioning as a static alumni directory, the platform integrates a **three-tier microservices architecture** combining a modern React SPA, a JWT-secured Spring Boot API backed by MySQL, and a dedicated Python FastAPI AI engine. It delivers explainable semantic mentor matching, target-role skill-gap diagnostics, phased learning roadmaps, and future skill demand forecasting tailored for the Department of Artificial Intelligence & Data Science (SKCET).
+
+| Scale & Scope | Architecture | Intelligence | Access Control |
+| :---: | :---: | :---: | :---: |
+| **63+ Verified Alumni**<br/>Across 20+ Hiring Partners | **3-Tier Microservices**<br/>React · Spring Boot · FastAPI | **7 AI Endpoints**<br/>SBERT · FAISS · Gemini | **3 Dedicated Portals**<br/>Student · Alumni · Admin |
 
 ---
 
 ## Interface Preview
 
-### Institutional Landing & Verified Alumni Directory
-![AlumniConnect AI Landing Page](assets/landing-page.png)
-
-### Student Career Intelligence Dashboard
-![AlumniConnect AI Student Dashboard](assets/student-dashboard.png)
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="assets/landing-page.png">
+        <img src="assets/landing-page.png" alt="AlumniConnect AI Landing Page" width="100%"/>
+      </a>
+      <br/>
+      <strong>Institutional Landing &amp; Verified Directory</strong><br/>
+      <sub>Editorial light/dark interface highlighting placement metrics and verified alumni mentors across global hiring partners.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="assets/student-dashboard.png">
+        <img src="assets/student-dashboard.png" alt="AlumniConnect AI Student Dashboard" width="100%"/>
+      </a>
+      <br/>
+      <strong>Student Career Intelligence Dashboard</strong><br/>
+      <sub>Unified view of ranked AI mentor matches, open opportunities, skill-gap readiness, roadmap milestones, and demand trends.</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
 ## System Architecture
 
-AlumniConnect AI follows a decoupled, three-tier microservice architecture separating interactive presentation, secure transactional persistence, and AI inference:
+![AlumniConnect AI System Architecture](assets/architecture.png)
 
-```mermaid
-flowchart LR
-    subgraph Client["Frontend Layer"]
-        UI["React 19 + Vite SPA · Role-Based Portals · Chart.js"]
-    end
-
-    subgraph Core["Backend Gateway & Persistence"]
-        API["Spring Boot 3.3 (Java 21) · Spring Security · JWT"]
-        DB[("MySQL · Profiles, Mentorship, Opportunities & Chat")]
-    end
-
-    subgraph AI["AI Intelligence Microservice"]
-        FAST["Python FastAPI Service"]
-        NLP["SentenceTransformers (all-MiniLM-L6-v2) + FAISS"]
-        LLM["Google Gemini · Career Guidance & Roadmaps"]
-    end
-
-    UI <-->|"HTTPS / JSON + JWT"| API
-    API <-->|"Spring Data JPA"| DB
-    API <-->|"REST Inference"| FAST
-    FAST --- NLP
-    FAST --- LLM
-```
+### Key Architectural Decisions
+- **Decoupled AI Inference Microservice:** Isolates NLP embedding computation (`all-MiniLM-L6-v2`), FAISS vector indexing, and LLM calls in an independent FastAPI service so core transactional traffic remains fast and resilient.
+- **Stateless Role-Based Security:** Enforces strict Student, Alumni, and Admin access boundaries via Spring Security and signed JWT bearer tokens.
+- **Explainable Matching Pipeline:** Pairs dense vector similarity with structured multi-factor scoring (skills, domain alignment, target role, and experience) so every recommended mentor includes transparent match rationales.
 
 ---
 
-## Core Platform Capabilities
+## Platform Modules
 
-### 1. Student Portal
-- **AI Mentor Discovery & Semantic Matching:** Ranks 60+ verified alumni mentors using weighted semantic similarity across skills, target career tracks, domain alignment, and experience — complete with explainable match rationales and direct mentorship requests.
-- **Skill Gap Intelligence Engine:** Compares a student's verified skills against target industry roles, surfacing acquired strengths and priority skill gaps.
-- **Personalized Learning Roadmap:** Generates structured, step-by-step career learning tracks aligned to real alumni job profiles and curated learning resources.
-- **Future Skill Demand Predictor:** Forecasts emerging skill growth and market demand trends with interactive Chart.js analytics.
-- **AI Career Advisor:** Context-aware career guidance grounded in the student's profile, learning resources, and active opportunities.
-- **Opportunities, Referrals & Direct Messaging:** Browse alumni-posted internships, full-time openings, and referral tracks, celebrate milestones in the Achievements Hub, and chat directly with accepted mentors.
+### Student Portal
+- **AI Mentor Discovery & Matching:** Ranks verified alumni mentors with semantic match percentages, explainable rationales, multi-facet filtering, and direct mentorship requests.
+- **Skill Gap Intelligence Engine:** Evaluates current skills against target industry roles to separate verified strengths from prioritized skill gaps.
+- **Personalized Learning Roadmap:** Produces structured, trackable multi-step learning tracks mapped to alumni career trajectories and curated resources.
+- **Future Skill Demand Predictor:** Visualizes emerging industry skill demand trends using interactive Chart.js analytics.
+- **AI Career Advisor:** Provides profile-grounded career, interview, and role-preparation guidance powered by Google Gemini.
+- **Opportunities, Achievements & Direct Messaging:** Discover alumni-posted internships, jobs, and referrals; engage in the Achievements Hub; and message connected mentors directly.
 
-### 2. Alumni Portal
-- **Verified Mentor Profile & Availability:** Manage professional experience, areas of expertise, and mentorship availability.
-- **Mentorship Request Workflow:** Review incoming student requests and connect with mentees via integrated direct messaging.
-- **Opportunity & Referral Publishing:** Post internships, job openings, and referral opportunities directly to department students.
-- **Community Achievements Feed:** Share career milestones, recognitions, and insights with the institutional network.
+### Alumni Portal
+- **Verified Mentor Profile:** Manage career history, expertise tags, and mentorship availability.
+- **Mentorship Request Management:** Accept or decline incoming student requests and collaborate via direct messaging channels.
+- **Opportunity & Referral Publishing:** Post internships, full-time openings, and referral tracks exclusively for department students.
+- **Achievements Hub:** Share career milestones, awards, and technical updates with the community.
 
-### 3. Admin Portal
-- **Institutional Analytics Dashboard:** Monitor platform adoption, mentor engagement, and cohort placement telemetry.
-- **User Management & Alumni Verification:** Review and verify alumni accounts to maintain a trusted institutional directory.
-- **Community Moderation:** Oversee achievement posts and network quality.
+### Admin Portal
+- **Institutional Analytics Dashboard:** Track platform engagement, cohort activity, and placement visibility.
+- **User Management & Alumni Verification:** Verify alumni accounts to ensure directory authenticity and trust.
+- **Community Moderation:** Oversee published achievements and maintain institutional standards.
 
 ---
 
-## AI Intelligence Engine Highlights
+## AI Intelligence Engine
 
-| Module | Capability | Core Approach |
+| Capability | Function | Underlying Method |
 | :--- | :--- | :--- |
-| **Semantic Mentor Matching** | Ranks alumni mentors per student profile with explainable match scores | Dense embeddings (`all-MiniLM-L6-v2`) + weighted multi-factor scoring |
-| **Opportunity Recommendation** | Matches students to relevant internships, jobs, and referrals | Semantic skill and role alignment |
-| **Skill Gap Analysis** | Identifies missing and priority skills against target career tracks | Profile-to-role competency synthesis |
-| **Personalized Roadmaps** | Builds phased upskilling plans with curated milestones | Structured career-path generation |
-| **Future Skill Demand Forecasting** | Projects skill demand trajectories across industry tracks | Predictive trend modeling & visualization |
-| **AI Career Guidance** | Answers role, preparation, and career strategy questions | Profile-grounded LLM assistance (Google Gemini) |
-| **Vector RAG Retrieval** | Retrieves relevant mentors, resources, and career context | FAISS similarity indexing |
+| **Semantic Mentor Matching** | Ranks alumni mentors per student with explainable scores | Dense embeddings (MiniLM) + weighted multi-factor scoring |
+| **Opportunity Recommendation** | Surfaces high-fit internships, full-time roles, and referrals | Semantic skill & target-role alignment |
+| **Skill Gap Analysis** | Identifies acquired competencies vs. missing role skills | Target-career competency synthesis |
+| **Personalized Roadmaps** | Generates phased upskilling tracks with curated resources | Structured career-path generation |
+| **Skill Demand Forecasting** | Projects emerging skill growth across hiring tracks | Demand trend modeling & chart analytics |
+| **AI Career Guidance** | Answers role strategy and preparation queries | Profile-grounded LLM synthesis (Google Gemini) |
+| **Vector RAG Retrieval** | Retrieves semantically relevant mentors and learning content | FAISS vector similarity search |
 
 ---
 
@@ -104,19 +113,17 @@ flowchart LR
 
 | Layer | Technologies |
 | :--- | :--- |
-| **Frontend** | React 19, Vite 5, React Router v7, Chart.js (`react-chartjs-2`), Axios, Responsive Institutional Light/Dark CSS |
+| **Frontend** | React 19, Vite 5, React Router v7, Chart.js (`react-chartjs-2`), Axios, Responsive Light/Dark CSS |
 | **Backend** | Java 21, Spring Boot 3.3, Spring Security, JWT (`jjwt`), Spring Data JPA / Hibernate |
-| **Database** | MySQL |
-| **AI / ML Microservice** | Python, FastAPI, Pydantic, SentenceTransformers (`all-MiniLM-L6-v2`), FAISS, NumPy, Google Gemini |
+| **Database** | MySQL 8 |
+| **AI / ML Service** | Python, FastAPI, Pydantic, SentenceTransformers (`all-MiniLM-L6-v2`), FAISS, NumPy, Google Gemini |
 
 ---
 
 ## Author
 
-**Vishnu PS** — [@iamvishnups](https://github.com/iamvishnups)
+**Vishnu PS** · [@iamvishnups](https://github.com/iamvishnups)
 
 ---
-
-## Copyright
 
 © 2026 Vishnu PS. All Rights Reserved.
