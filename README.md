@@ -20,6 +20,10 @@
 **[AI Engine](#ai-intelligence-engine)** &nbsp;·&nbsp;
 **[Tech Stack](#technology-stack)**
 
+<br/>
+
+![All Rights Reserved](https://img.shields.io/badge/%C2%A9_2026_Vishnu_PS-All_Rights_Reserved-1F2937?style=flat-square)
+
 </div>
 
 ---
@@ -120,10 +124,8 @@ Rather than functioning as a static alumni directory, the platform integrates a 
 
 ---
 
-## Author
+## Author & Copyright
 
 **Vishnu PS** · [@iamvishnups](https://github.com/iamvishnups)
 
----
-
-© 2026 Vishnu PS. All Rights Reserved.
+**© 2026 Vishnu PS. All Rights Reserved.**
