@@ -67,7 +67,7 @@ Rather than functioning as a static alumni directory, the platform integrates a 
 
 ## System Architecture
 
-![AlumniConnect AI System Architecture](assets/architecture.png)
+![AlumniConnect AI System Architecture](assets/system-architecture.png)
 
 ### Key Architectural Decisions
 - **Decoupled AI Inference Microservice:** Isolates NLP embedding computation (`all-MiniLM-L6-v2`), FAISS vector indexing, and LLM calls in an independent FastAPI service so core transactional traffic remains fast and resilient.
